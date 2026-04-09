@@ -47,17 +47,19 @@ class PhotoScanner:
                 continue
             if entry.suffix.lower() not in self._extensions:
                 continue
-            photo = self._read(entry, root)
+            photo = self._read(entry)
             if photo is not None:
                 photos.append(photo)
         return photos
 
-    def _read(self, entry: Path, root: Path) -> Photo | None:
+    def _read(self, entry: Path) -> Photo | None:
         """
         Open ``entry`` with PIL and build a :class:`Photo`.
 
-        Returns ``None`` when the file cannot be opened so a single corrupt
-        image does not break the whole generation.
+        The stored path is absolute so the renderer can rebase it relative
+        to whatever output file the gallery is written to. Returns ``None``
+        when the file cannot be opened so a single corrupt image does not
+        break the whole generation.
         """
         try:
             with Image.open(entry) as image:
@@ -66,7 +68,7 @@ class PhotoScanner:
             return None
 
         return Photo(
-            path=entry.relative_to(root),
+            path=entry.resolve(),
             width=width,
             height=height,
             title=entry.stem,

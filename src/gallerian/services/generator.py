@@ -1,5 +1,7 @@
 """Render a list of :class:`Photo` into a mobile-first masonry HTML page."""
 
+import os
+from dataclasses import replace
 from pathlib import Path
 from typing import Sequence
 
@@ -50,6 +52,10 @@ class GalleryGenerator:
         """
         Render and write the gallery to ``output``.
 
+        Photo paths are rebased relative to ``output``'s parent directory so
+        that ``<img src="...">`` resolves correctly when the HTML is opened
+        from disk.
+
         Args:
             photos: Photos to display.
             output: Target HTML file. Parent directories are created.
@@ -58,7 +64,12 @@ class GalleryGenerator:
         Returns:
             The output path, for chaining.
         """
-        html = self.render(photos, title=title)
         output.parent.mkdir(parents=True, exist_ok=True)
+        base_dir = output.parent.resolve()
+        rebased = [
+            replace(photo, path=Path(os.path.relpath(photo.path, base_dir)))
+            for photo in photos
+        ]
+        html = self.render(rebased, title=title)
         output.write_text(html, encoding="utf-8")
         return output
