@@ -12,7 +12,8 @@ class GalleryGenerator:
     """Render the masonry gallery template with the supplied photos."""
 
     def __init__(self, template_name: str = "gallery.html.j2") -> None:
-        """Initialize the Jinja2 environment.
+        """
+        Initialize the Jinja2 environment.
 
         Args:
             template_name: Name of the template file shipped in the package.
@@ -26,7 +27,8 @@ class GalleryGenerator:
         self._template_name = template_name
 
     def render(self, photos: Sequence[Photo], title: str = "Gallery") -> str:
-        """Return the HTML page for ``photos``.
+        """
+        Return the HTML page for ``photos``.
 
         Args:
             photos: Photos to display, ordered as they should appear.
@@ -41,7 +43,8 @@ class GalleryGenerator:
         output: Path,
         title: str = "Gallery",
     ) -> Path:
-        """Render and write the gallery to ``output``.
+        """
+        Render and write the gallery to ``output``.
 
         Args:
             photos: Photos to display.

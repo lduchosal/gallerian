@@ -14,7 +14,8 @@ class PhotoScanner:
     """Walk a directory and collect supported image files as :class:`Photo`."""
 
     def __init__(self, extensions: Iterable[str] = SUPPORTED_EXTENSIONS) -> None:
-        """Configure the scanner.
+        """
+        Configure the scanner.
 
         Args:
             extensions: Iterable of file extensions (with leading dot) to keep.
@@ -22,7 +23,8 @@ class PhotoScanner:
         self._extensions = {ext.lower() for ext in extensions}
 
     def scan(self, root: Path) -> List[Photo]:
-        """Return all photos found below ``root`` sorted by path.
+        """
+        Return all photos found below ``root`` sorted by path.
 
         Args:
             root: Directory to scan recursively.
@@ -51,7 +53,8 @@ class PhotoScanner:
         return photos
 
     def _read(self, entry: Path, root: Path) -> Photo | None:
-        """Open ``entry`` with PIL and build a :class:`Photo`.
+        """
+        Open ``entry`` with PIL and build a :class:`Photo`.
 
         Returns ``None`` when the file cannot be opened so a single corrupt
         image does not break the whole generation.
