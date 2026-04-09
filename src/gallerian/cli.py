@@ -15,7 +15,7 @@ from gallerian.services.scanner import PhotoScanner
     help_headers_color="yellow",
     help_options_color="green",
 )
-@click.version_option(version=__version__, prog_name="gallerian")
+@click.version_option(version=__version__, prog_name="gal")
 def cli() -> None:
     """Mobile-first masonry photo gallery generator."""
 

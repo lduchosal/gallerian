@@ -58,7 +58,7 @@ done
 if [ "$QUALITY_ONLY" = true ]; then
     STEPS=16
 else
-    STEPS=23
+    STEPS=24
 fi
 STEP=0
 
@@ -173,8 +173,11 @@ if [ "$QUALITY_ONLY" = true ]; then
     exit 0
 fi
 
+print_step "Generating Gallery (pdm run gen)"
+run_command "pdm run gen" "Gallery generation"
+
 print_step "Bumping Version (pdm bump ${BUMP_TYPE})"
-run_command "pdm bump -v ${BUMP_TYPE}" "Version bump"
+run_command "pdm bump -q ${BUMP_TYPE}" "Version bump"
 
 # Extract version after bump
 VERSION=$(python -c "import sys; sys.path.insert(0, 'src'); import gallerian; print(gallerian.__version__)")

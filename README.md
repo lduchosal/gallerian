@@ -16,7 +16,7 @@ pdm install -G dev
 ## Usage
 
 ```sh
-pdm run gallerian build /path/to/photos -o site/index.html -t "My Trip"
+pdm run gal build /path/to/photos -o site/index.html -t "My Trip"
 ```
 
 Open `site/index.html` in a browser. The HTML references the original images

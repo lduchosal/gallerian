@@ -23,7 +23,7 @@ license = {file = "LICENSE"}
 "Source" = "https://github.com/lduchosal/gallerian"
 
 [project.scripts]
-gallerian = "gallerian.cli:cli"
+gal = "gallerian.cli:cli"
 
 [dependency-groups]
 dev = [
@@ -151,8 +151,9 @@ refurb = "refurb src/ tests/"
 isort = "isort src/ tests/"
 docformatter = {shell = "docformatter src/ tests/ || [ $? -eq 3 ]"}
 absolufy = {shell = "find src tests -name '*.py' -type f -exec absolufy-imports --application-directories=src:tests {} +"}
+gen = "gal build ../web/export -o ../web/index.html"
 check = {composite = ["clean", "lint", "format", "docformatter", "typecheck", "flake8", "interrogate", "vulture", "refurb", "isort", "absolufy", "test-quick", "test-cov"] }
-bump-version = "pdm bump -v minor"
+bump-version = "pdm bump -q minor"
 env = "echo ${PATH}"
 install = "pdm install"
 install-dev = "pdm install -G dev"
