@@ -33,9 +33,13 @@ class GalleryGenerator:
         Args:
             photos: Photos to display, ordered as they should appear.
             title: Page title shown in the browser tab and header.
+
+        Returns:
+            The rendered HTML document as a string.
         """
-        template = self._env.get_template(self._template_name)
-        return template.render(photos=photos, title=title)
+        return self._env.get_template(self._template_name).render(
+            photos=photos, title=title
+        )
 
     def write(
         self,

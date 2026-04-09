@@ -41,9 +41,18 @@ def cli() -> None:
     help="Page title.",
 )
 def build(source: Path, output: Path, title: str) -> None:
-    """Build a masonry gallery from the images in SOURCE."""
-    scanner = PhotoScanner()
-    photos = scanner.scan(source)
+    """
+    Build a masonry gallery from the images in SOURCE.
+
+    Args:
+        source: Directory containing the images to scan.
+        output: Path of the generated HTML file.
+        title: Page title shown in the browser tab and header.
+
+    Raises:
+        Exit: If no supported images are found in ``source``.
+    """
+    photos = PhotoScanner().scan(source)
     if not photos:
         click.echo(f"No supported images found in {source}", err=True)
         raise click.exceptions.Exit(code=1)

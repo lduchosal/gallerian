@@ -9,8 +9,7 @@ from gallerian.cli import cli
 
 def test_build_command_writes_html(tmp_path: Path, image_dir: Path) -> None:
     output = tmp_path / "site" / "index.html"
-    runner = CliRunner()
-    result = runner.invoke(
+    result = CliRunner().invoke(
         cli,
         ["build", str(image_dir), "-o", str(output), "-t", "Trip"],
     )

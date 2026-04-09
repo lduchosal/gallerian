@@ -14,6 +14,8 @@ class Photo:
         width: Pixel width of the original image.
         height: Pixel height of the original image.
         title: Optional caption to render with the photo.
+        aspect_ratio: ``width / height`` derived ratio used by the template
+            to reserve layout space and avoid mobile layout shift.
     """
 
     path: Path
