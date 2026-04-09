@@ -3,7 +3,7 @@
 from pathlib import Path
 from typing import Iterable, List
 
-from PIL import Image
+from PIL import Image, ImageOps
 
 from gallerian.models.photo import Photo
 
@@ -63,7 +63,11 @@ class PhotoScanner:
         """
         try:
             with Image.open(entry) as image:
-                width, height = image.size
+                # Apply EXIF orientation so portrait photos with an
+                # Orientation tag report their displayed dimensions, matching
+                # what the resizer will write to disk.
+                oriented = ImageOps.exif_transpose(image)
+                width, height = oriented.size
         except (OSError, ValueError):
             return None
 

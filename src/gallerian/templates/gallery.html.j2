@@ -29,17 +29,29 @@
             font-weight: 600;
             letter-spacing: 0.02em;
         }
+        header .download {
+            display: inline-block;
+            margin-top: 0.5rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 999px;
+            background: #1a1a1d;
+            color: var(--fg);
+            text-decoration: none;
+            font-size: 0.8rem;
+            border: 1px solid #2a2a2e;
+        }
+        header .download:hover { background: #25252a; }
 
         /* Mobile-first masonry using CSS multi-column. */
         .masonry {
-            column-count: 2;
+            column-count: 1;
             column-gap: var(--gap);
             padding: var(--gap);
         }
-        @media (min-width: 600px)  { .masonry { column-count: 3; } }
-        @media (min-width: 900px)  { .masonry { column-count: 4; } }
-        @media (min-width: 1200px) { .masonry { column-count: 5; } }
-        @media (min-width: 1600px) { .masonry { column-count: 6; } }
+        @media (min-width: 600px)  { .masonry { column-count: 2; } }
+        @media (min-width: 900px)  { .masonry { column-count: 3; } }
+        @media (min-width: 1200px) { .masonry { column-count: 4; } }
+        @media (min-width: 1600px) { .masonry { column-count: 5; } }
 
         .masonry figure {
             break-inside: avoid;
@@ -74,12 +86,19 @@
 <body>
     <header>
         <h1>{{ title }}</h1>
+        {% if archive_path %}
+        <a class="download" href="{{ archive_path }}" download>
+            ↓ Download originals{% if archive_size %} ({{ archive_size }}){% endif %}
+        </a>
+        {% endif %}
     </header>
     <main class="masonry">
         {% for photo in photos %}
         <figure style="aspect-ratio: {{ photo.width }} / {{ photo.height }};">
             <img
-                src="{{ photo.path }}"
+                src="{{ photo.mobile_path }}"
+                srcset="{{ photo.thumb_path }} 320w, {{ photo.mobile_path }} 1600w"
+                sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, (max-width: 1200px) 33vw, (max-width: 1600px) 25vw, 20vw"
                 alt="{{ photo.title }}"
                 width="{{ photo.width }}"
                 height="{{ photo.height }}"

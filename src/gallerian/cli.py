@@ -58,5 +58,5 @@ def build(source: Path, output: Path, title: str) -> None:
         raise click.exceptions.Exit(code=1)
 
     generator = GalleryGenerator()
-    generator.write(photos, output=output, title=title)
+    generator.write(photos, output=output, source_root=source, title=title)
     click.echo(f"Wrote {len(photos)} photos to {output}")

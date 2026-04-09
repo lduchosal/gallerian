@@ -4,4 +4,4 @@ Gallerian — mobile-first masonry photo gallery generator.
 gallerian package.
 """
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"

@@ -16,3 +16,7 @@ def test_build_command_writes_html(tmp_path: Path, image_dir: Path) -> None:
     assert result.exit_code == 0, result.output
     assert output.exists()
     assert "Wrote 3 photos" in result.output
+    assert (tmp_path / "site" / "thumbs").is_dir()
+    assert (tmp_path / "site" / "mobile").is_dir()
+    assert (tmp_path / "site" / "originals.zip").is_file()
+    assert "Download originals" in output.read_text(encoding="utf-8")
