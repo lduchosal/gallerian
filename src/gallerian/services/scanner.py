@@ -1,0 +1,70 @@
+"""Scan a directory and produce :class:`Photo` instances."""
+
+from pathlib import Path
+from typing import Iterable, List
+
+from PIL import Image
+
+from gallerian.models.photo import Photo
+
+SUPPORTED_EXTENSIONS = frozenset({".jpg", ".jpeg", ".png", ".webp", ".gif"})
+
+
+class PhotoScanner:
+    """Walk a directory and collect supported image files as :class:`Photo`."""
+
+    def __init__(self, extensions: Iterable[str] = SUPPORTED_EXTENSIONS) -> None:
+        """Configure the scanner.
+
+        Args:
+            extensions: Iterable of file extensions (with leading dot) to keep.
+        """
+        self._extensions = {ext.lower() for ext in extensions}
+
+    def scan(self, root: Path) -> List[Photo]:
+        """Return all photos found below ``root`` sorted by path.
+
+        Args:
+            root: Directory to scan recursively.
+
+        Returns:
+            A list of :class:`Photo` instances ordered by their relative path.
+
+        Raises:
+            FileNotFoundError: If ``root`` does not exist.
+            NotADirectoryError: If ``root`` is not a directory.
+        """
+        if not root.exists():
+            raise FileNotFoundError(root)
+        if not root.is_dir():
+            raise NotADirectoryError(root)
+
+        photos: List[Photo] = []
+        for entry in sorted(root.rglob("*")):
+            if not entry.is_file():
+                continue
+            if entry.suffix.lower() not in self._extensions:
+                continue
+            photo = self._read(entry, root)
+            if photo is not None:
+                photos.append(photo)
+        return photos
+
+    def _read(self, entry: Path, root: Path) -> Photo | None:
+        """Open ``entry`` with PIL and build a :class:`Photo`.
+
+        Returns ``None`` when the file cannot be opened so a single corrupt
+        image does not break the whole generation.
+        """
+        try:
+            with Image.open(entry) as image:
+                width, height = image.size
+        except (OSError, ValueError):
+            return None
+
+        return Photo(
+            path=entry.relative_to(root),
+            width=width,
+            height=height,
+            title=entry.stem,
+        )
